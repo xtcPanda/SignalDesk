@@ -1,0 +1,88 @@
+{
+  "scores": {
+    "total": 12,
+    "matched": 12,
+    "wrong_suggestions": 0,
+    "missed_suggestions": 0
+  },
+  "cases": [
+    {
+      "id": "H1",
+      "expected": "access",
+      "actual": "access",
+      "reason": ""
+    },
+    {
+      "id": "H2",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "H3",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Recovery or informational request"
+    },
+    {
+      "id": "H4",
+      "expected": "capacity",
+      "actual": "capacity",
+      "reason": ""
+    },
+    {
+      "id": "H5",
+      "expected": "billing",
+      "actual": "billing",
+      "reason": ""
+    },
+    {
+      "id": "H6",
+      "expected": "outage",
+      "actual": "outage",
+      "reason": ""
+    },
+    {
+      "id": "H7",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "H8",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "H9",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Recovery or informational request"
+    },
+    {
+      "id": "H10",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple issue types"
+    },
+    {
+      "id": "H11",
+      "expected": "access",
+      "actual": "access",
+      "reason": ""
+    },
+    {
+      "id": "H12",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Recovery or informational request"
+    }
+  ],
+  "rules_only": {
+    "total": 12,
+    "matched": 10,
+    "wrong_suggestions": 2,
+    "missed_suggestions": 0
+  }
+}

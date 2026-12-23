@@ -1,3 +1,4 @@
+from contextlib import closing
 import unittest
 from loop import decide, run, sqlite3, subprocess
 
@@ -15,6 +16,6 @@ class Checks(unittest.TestCase):
             raise subprocess.TimeoutExpired('classify',25)
         self.assertEqual(decide(self.ticket,timeout)['route'],'review')
     def test_replay(self):
-        with sqlite3.connect(':memory:') as db:
+        with closing(sqlite3.connect(':memory:')) as db:
             rows=list(run(['bad','{"id":"a"}','{"id":"a"}','{"id":"a","status":400}'],db))
             self.assertEqual([r['route'] for r in rows],['review','review','duplicate','review'])

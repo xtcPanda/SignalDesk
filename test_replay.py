@@ -1,3 +1,4 @@
+from contextlib import closing
 import json
 import sqlite3
 import unittest
@@ -21,7 +22,7 @@ class ReplayTests(unittest.TestCase):
     def test_changed_capture_is_not_a_duplicate(self):
         events=[json.dumps(dict(id='one',message='Missing',status=200,replay=fixture(n)))
                 for n in ['same','same','different']]
-        with sqlite3.connect(':memory:') as db:
+        with closing(sqlite3.connect(':memory:')) as db:
             self.assertEqual([r['route'] for r in run(events,db)],['parser_review','duplicate','review'])
 
     def test_recorded_examples(self):
@@ -30,5 +31,7 @@ class ReplayTests(unittest.TestCase):
 
     def test_independent_scores(self):
         saved=json.loads(Path('check-results.json').read_text())
-        self.assertEqual(grade(lambda key,_:saved['predictions'][key],source='check.jsonl')['scores'],saved['scores'])
-        self.assertEqual(grade(None,True,'check.jsonl'),saved['rules_only'])
+        current=json.loads(Path('regression.json').read_text())
+        self.assertEqual(current['scores']['wrong_suggestions'],0)
+        self.assertEqual(grade(lambda key,_:saved['predictions'][key],source='check.jsonl')['scores'],current['scores'])
+        self.assertEqual(grade(None,True,'check.jsonl')['scores'],current['rules_only'])

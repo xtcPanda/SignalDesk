@@ -49,7 +49,7 @@ if __name__=='__main__':
         result=grade(capture, source='check.jsonl')
         result['rules_only']=grade(None, True, 'check.jsonl')
         result['predictions']=cache
-        save('check-results.json',result)
+        save('new-check-results.json',result)
     elif '--live' in sys.argv:
         result=grade(capture)
     elif '--record' in sys.argv:
@@ -61,6 +61,10 @@ if __name__=='__main__':
         result=grade(lambda key,lines:cache[key])
         result['rules_only']=grade(None, rules_only=True)['scores']
         save('evaluation.json',result)
+        old=json.loads(Path('check-results.json').read_text())
+        rerun=grade(lambda key,_:old['predictions'][key],source='check.jsonl')
+        rerun['rules_only']=grade(None,True,'check.jsonl')['scores']
+        save('regression.json',rerun)
     print(result['scores'])
     for row in result['cases']:
         if row['expected']!=row['actual']: print(row)

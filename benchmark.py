@@ -1,4 +1,5 @@
 """Paired wall-clock replay. Both paths use the same classifier and checks."""
+from contextlib import closing
 import json
 import sqlite3
 import statistics
@@ -8,7 +9,7 @@ from loop import run
 
 def replay(events, cached):
     start = time.perf_counter()
-    with sqlite3.connect(':memory:') as db:
+    with closing(sqlite3.connect(':memory:')) as db:
         if cached:
             rows = list(run(events, db))
         else:

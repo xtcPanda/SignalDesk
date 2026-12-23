@@ -1,4 +1,5 @@
 """Read one completed ticket event per line. Output local suggestions only."""
+from contextlib import closing
 import json, re, sqlite3, subprocess, sys, time
 from pathlib import Path
 
@@ -51,6 +52,8 @@ def decide(ticket, model=infer):
         return compare_replay(ticket['replay'], ticket.get('status'))
     if re.search(r"\b(?:not|never|resolved|fixed|working now|back online|no longer)\b|n['’]t\b", text,re.I):
         return hold('Possible negation or recovery')
+    if re.search(r'\b(?:healthy|works? again|restored|recovered|documentation|tutorial|user guide)\b', text, re.I):
+        return hold('Recovery or informational request')
     if sum(bool(re.search(pattern,text,re.I)) for _,pattern,_ in SIGNALS.values()) > 1:
         return hold('Multiple issue types')
     lines = text.strip().splitlines()
@@ -99,6 +102,6 @@ def run(stream,db):
         yield dict(id=key,seconds=round(time.monotonic()-start,3),**result)
 
 if __name__=='__main__':
-    with sqlite3.connect(sys.argv[1] if len(sys.argv)>1 else ':memory:') as db:
+    with closing(sqlite3.connect(sys.argv[1] if len(sys.argv)>1 else ':memory:')) as db:
         for row in run(sys.stdin,db):
             print(json.dumps(row),flush=True)
