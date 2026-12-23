@@ -11,3 +11,9 @@
 !timing.json
 !benchmark.py
 !trial.html
+!cases.jsonl
+!evaluate.py
+!baseline.json
+!predictions.json
+!evaluation.json
+!test_replay.py

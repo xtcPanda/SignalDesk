@@ -1,0 +1,56 @@
+{
+  "K1": {
+    "route": "access"
+  },
+  "K2": {
+    "route": "access"
+  },
+  "K3": {
+    "route": "unknown"
+  },
+  "K4": {
+    "route": "access"
+  },
+  "L1": {
+    "route": "capacity"
+  },
+  "L2": {
+    "route": "capacity"
+  },
+  "L3": {
+    "route": "capacity"
+  },
+  "B1": {
+    "route": "billing"
+  },
+  "B2": {
+    "route": "billing"
+  },
+  "S1": {
+    "route": "outage"
+  },
+  "S2": {
+    "route": "outage"
+  },
+  "S3": {
+    "route": "outage"
+  },
+  "S4": {
+    "route": "outage"
+  },
+  "Q1": {
+    "route": "unknown"
+  },
+  "Q2": {
+    "route": "unknown"
+  },
+  "Q3": {
+    "route": "unknown"
+  },
+  "Q4": {
+    "route": "unknown"
+  },
+  "Q5": {
+    "route": "unknown"
+  }
+}

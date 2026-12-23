@@ -1,0 +1,18 @@
+{"id":"K1","message":"My API key is invalid.","status":401,"expected":"access"}
+{"id":"K2","message":"My API key is invalid.","status":503,"expected":"review"}
+{"id":"K3","message":"My API key is invalid. I was charged twice.","status":401,"expected":"review"}
+{"id":"K4","message":"My API key is working now.","status":401,"expected":"review"}
+{"id":"L1","message":"We've hit the rate limit.","status":429,"expected":"capacity"}
+{"id":"L2","message":"We've hit the rate limit.","status":200,"expected":"review"}
+{"id":"L3","message":"We have not hit the rate limit.","status":429,"expected":"review"}
+{"id":"B1","message":"I was charged twice for this invoice.","status":402,"expected":"billing"}
+{"id":"B2","message":"I was charged twice for this invoice.","status":401,"expected":"review"}
+{"id":"S1","message":"The server is unavailable.","status":503,"expected":"outage"}
+{"id":"S2","message":"The server is unavailable.","status":401,"expected":"review"}
+{"id":"S3","message":"The server is back online.","status":503,"expected":"review"}
+{"id":"S4","message":"The server is unavailable.\nThe server is unavailable.","status":503,"expected":"review"}
+{"id":"Q1","message":"The organic links vanished.","status":200,"fixture":"same","expected":"parser_review"}
+{"id":"Q2","message":"The organic links vanished.","status":200,"fixture":"different","expected":"review"}
+{"id":"Q3","message":"The organic links vanished.","status":200,"fixture":"intact","expected":"review"}
+{"id":"Q4","message":"The organic links vanished.","status":200,"fixture":"empty","expected":"review"}
+{"id":"Q5","message":"The organic links vanished.","status":503,"fixture":"same","expected":"review"}
