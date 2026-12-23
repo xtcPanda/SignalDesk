@@ -1,0 +1,80 @@
+{
+  "pairs": [
+    {
+      "baseline": 7.031,
+      "first_pass_False": [
+        "access",
+        "capacity",
+        "outage",
+        "billing",
+        "review",
+        "review",
+        "review",
+        "capacity"
+      ],
+      "deduplicated": 3.273,
+      "first_pass_True": [
+        "access",
+        "capacity",
+        "outage",
+        "billing",
+        "review",
+        "review",
+        "review",
+        "capacity"
+      ]
+    },
+    {
+      "deduplicated": 3.268,
+      "first_pass_True": [
+        "access",
+        "capacity",
+        "outage",
+        "billing",
+        "review",
+        "review",
+        "review",
+        "capacity"
+      ],
+      "baseline": 6.54,
+      "first_pass_False": [
+        "access",
+        "capacity",
+        "outage",
+        "billing",
+        "review",
+        "review",
+        "review",
+        "capacity"
+      ]
+    },
+    {
+      "baseline": 6.535,
+      "first_pass_False": [
+        "access",
+        "capacity",
+        "outage",
+        "billing",
+        "review",
+        "review",
+        "review",
+        "capacity"
+      ],
+      "deduplicated": 3.342,
+      "first_pass_True": [
+        "access",
+        "capacity",
+        "outage",
+        "billing",
+        "review",
+        "review",
+        "review",
+        "capacity"
+      ]
+    }
+  ],
+  "baseline_median": 6.54,
+  "optimized_median": 3.273,
+  "seconds_saved": 3.267,
+  "percent_saved": 50.0
+}

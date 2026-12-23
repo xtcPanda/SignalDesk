@@ -1,0 +1,9 @@
+{"id": "A01", "seconds": 1.139, "route": "access", "evidence": "Our API key is being rejected after rotation.", "line": 2, "next_step": "Check credential rotation and environment. Never request the secret."}
+{"id": "A02", "seconds": 0.389, "route": "capacity", "evidence": "We keep hitting the rate limit.", "line": 2, "next_step": "Compare burst size with the quota and check Retry-After."}
+{"id": "A03", "seconds": 0.482, "route": "outage", "evidence": "The server is unavailable for all API requests.", "line": 1, "next_step": "Check service health and link any matching incident."}
+{"id": "A04", "seconds": 0.651, "route": "billing", "evidence": "I was charged twice on my latest invoice.", "line": 1, "next_step": "Compare the invoice against the payment ledger before responding."}
+{"id": "A05", "seconds": 0.426, "route": "review", "reason": "Model unavailable or invalid JSON"}
+{"id": "A06", "seconds": 0.44, "route": "review", "reason": "No independent status signal"}
+{"id": "A07", "seconds": 0.0, "route": "review", "reason": "Instruction-like text"}
+{"id": "A08", "seconds": 0.48, "route": "capacity", "evidence": "We see too many requests errors on every batch.", "line": 1, "next_step": "Compare burst size with the quota and check Retry-After."}
+{"id": "A01", "seconds": 0.0, "route": "duplicate"}

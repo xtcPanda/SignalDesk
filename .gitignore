@@ -1,0 +1,13 @@
+*
+!.gitignore
+!Classify.swift
+!README.md
+!loop.py
+!test_loop.py
+!report.py
+!sample.jsonl
+!results.jsonl
+!demo.html
+!timing.json
+!benchmark.py
+!trial.html
