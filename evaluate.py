@@ -1,7 +1,7 @@
 """Score the same recorded model responses against different routing policies."""
 import json
 from pathlib import Path
-from loop import decide, infer
+from loop import decide, infer, SIGNALS
 
 def fixture(name):
     link = {"title":"Example", "link":"https://example.org/"}
@@ -10,8 +10,8 @@ def fixture(name):
     return {"before":{"capture":"a","organic_results":left},
             "after":{"capture":"b" if name == 'different' else "a","organic_results":right}}
 
-def cases():
-    for raw in Path('cases.jsonl').read_text().splitlines():
+def cases(source):
+    for raw in Path(source).read_text().splitlines():
         ticket = json.loads(raw)
         expected = ticket.pop('expected')
         if 'fixture' in ticket:
@@ -23,10 +23,14 @@ def score(rows):
                 wrong_suggestions=sum(r['actual'] not in ('review',r['expected']) for r in rows),
                 missed_suggestions=sum(r['actual']=='review' and r['expected']!='review' for r in rows))
 
-def grade(model):
+def grade(model, rules_only=False, source='cases.jsonl'):
     rows=[]
-    for t,e in cases():
-        r=decide(t,lambda lines:model(t['id'],lines))
+    for t,e in cases(source):
+        def predict(lines):
+            if rules_only:
+                return dict(route=SIGNALS.get(t['status'], ('unknown',))[0])
+            return model(t['id'],lines)
+        r=decide(t,predict)
         rows.append(dict(id=t['id'],expected=e,actual=r['route'],reason=r.get('reason','')))
     return dict(scores=score(rows),cases=rows)
 
@@ -41,13 +45,21 @@ if __name__=='__main__':
         except (ValueError,OSError,subprocess.SubprocessError):
             cache[key]=None
         return cache[key]
-    if '--record' in sys.argv:
+    if '--check' in sys.argv:
+        result=grade(capture, source='check.jsonl')
+        result['rules_only']=grade(None, True, 'check.jsonl')
+        result['predictions']=cache
+        save('check-results.json',result)
+    elif '--live' in sys.argv:
         result=grade(capture)
-        save('predictions.json',cache)
-        save('baseline.json',result)
+    elif '--record' in sys.argv:
+        result=grade(capture)
+        save('new-predictions.json',cache)
+        save('new-run.json',result)
     else:
         cache=json.loads(Path('predictions.json').read_text())
         result=grade(lambda key,lines:cache[key])
+        result['rules_only']=grade(None, rules_only=True)['scores']
         save('evaluation.json',result)
     print(result['scores'])
     for row in result['cases']:

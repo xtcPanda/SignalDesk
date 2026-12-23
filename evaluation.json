@@ -1,0 +1,124 @@
+{
+  "scores": {
+    "total": 18,
+    "matched": 18,
+    "wrong_suggestions": 0,
+    "missed_suggestions": 0
+  },
+  "cases": [
+    {
+      "id": "K1",
+      "expected": "access",
+      "actual": "access",
+      "reason": ""
+    },
+    {
+      "id": "K2",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "K3",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple issue types"
+    },
+    {
+      "id": "K4",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Possible negation or recovery"
+    },
+    {
+      "id": "L1",
+      "expected": "capacity",
+      "actual": "capacity",
+      "reason": ""
+    },
+    {
+      "id": "L2",
+      "expected": "review",
+      "actual": "review",
+      "reason": "No independent status signal"
+    },
+    {
+      "id": "L3",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Possible negation or recovery"
+    },
+    {
+      "id": "B1",
+      "expected": "billing",
+      "actual": "billing",
+      "reason": ""
+    },
+    {
+      "id": "B2",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "S1",
+      "expected": "outage",
+      "actual": "outage",
+      "reason": ""
+    },
+    {
+      "id": "S2",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "S3",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Possible negation or recovery"
+    },
+    {
+      "id": "S4",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence does not support route"
+    },
+    {
+      "id": "Q1",
+      "expected": "parser_review",
+      "actual": "parser_review",
+      "reason": ""
+    },
+    {
+      "id": "Q2",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Different or unidentified source captures"
+    },
+    {
+      "id": "Q3",
+      "expected": "review",
+      "actual": "review",
+      "reason": "No verified total link loss"
+    },
+    {
+      "id": "Q4",
+      "expected": "review",
+      "actual": "review",
+      "reason": "No verified total link loss"
+    },
+    {
+      "id": "Q5",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Need a successful replay"
+    }
+  ],
+  "rules_only": {
+    "total": 18,
+    "matched": 18,
+    "wrong_suggestions": 0,
+    "missed_suggestions": 0
+  }
+}

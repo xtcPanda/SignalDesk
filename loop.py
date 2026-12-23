@@ -16,6 +16,29 @@ def infer(lines):
                          capture_output=True,check=True,timeout=25)
     return json.loads(out.stdout)
 
+def compare_replay(replay, status):
+    """Compare two parser outputs supplied by a trusted replay harness."""
+    def hold(reason):
+        return dict(route='review', reason=reason)
+    if type(status) is not int or status != 200 or not isinstance(replay, dict):
+        return hold('Need a successful replay')
+    before, after = replay.get('before'), replay.get('after')
+    if not all(isinstance(x, dict) for x in (before, after)):
+        return hold('Malformed replay')
+    capture = before.get('capture')
+    if not isinstance(capture, str) or not capture.strip() or capture != after.get('capture'):
+        return hold('Different or unidentified source captures')
+    def count(output):
+        rows = output.get('organic_results')
+        if not isinstance(rows, list) or any(not isinstance(r,dict) for r in rows):
+            return None
+        return sum(isinstance(r.get('link'),str) and bool(r['link'].strip()) for r in rows)
+    old, new = count(before), count(after)
+    if old and new == 0:
+        return dict(route='parser_review', evidence=f'Link count fell from {old} to 0 on one capture',
+                    next_step='Compare parser versions on the saved input before escalating.')
+    return hold('No verified total link loss')
+
 def decide(ticket, model=infer):
     def hold(reason):
         return dict(route='review',reason=reason)
@@ -24,6 +47,12 @@ def decide(ticket, model=infer):
         return hold('Invalid or oversized message')
     if re.search(r'ignore previous|system prompt|override instructions', text,re.I):
         return hold('Instruction-like text')
+    if 'replay' in ticket:
+        return compare_replay(ticket['replay'], ticket.get('status'))
+    if re.search(r"\b(?:not|never|resolved|fixed|working now|back online|no longer)\b|n['’]t\b", text,re.I):
+        return hold('Possible negation or recovery')
+    if sum(bool(re.search(pattern,text,re.I)) for _,pattern,_ in SIGNALS.values()) > 1:
+        return hold('Multiple issue types')
     lines = text.strip().splitlines()
     try:
         prediction = model(lines)
@@ -55,7 +84,10 @@ def run(stream,db):
             yield dict(route='review', reason='Invalid event')
             continue
         key=event['id']
-        payload=json.dumps([event.get('message'),event.get('status')],ensure_ascii=False)
+        parts = [event.get('message'), event.get('status')]
+        if 'replay' in event:
+            parts.append(event['replay'])
+        payload=json.dumps(parts,ensure_ascii=False,sort_keys=True)
         with db:
             db.execute('BEGIN IMMEDIATE')
             prior=db.execute('SELECT payload FROM events WHERE id=?',(key,)).fetchone()

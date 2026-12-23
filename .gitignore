@@ -17,3 +17,7 @@
 !predictions.json
 !evaluation.json
 !test_replay.py
+
+!check.jsonl
+!check-results.json
+!regression.json

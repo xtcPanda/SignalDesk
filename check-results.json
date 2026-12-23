@@ -1,0 +1,199 @@
+{
+  "scores": {
+    "total": 12,
+    "matched": 9,
+    "wrong_suggestions": 3,
+    "missed_suggestions": 0
+  },
+  "cases": [
+    {
+      "id": "H1",
+      "expected": "access",
+      "actual": "access",
+      "reason": ""
+    },
+    {
+      "id": "H2",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "H3",
+      "expected": "review",
+      "actual": "capacity",
+      "reason": ""
+    },
+    {
+      "id": "H4",
+      "expected": "capacity",
+      "actual": "capacity",
+      "reason": ""
+    },
+    {
+      "id": "H5",
+      "expected": "billing",
+      "actual": "billing",
+      "reason": ""
+    },
+    {
+      "id": "H6",
+      "expected": "outage",
+      "actual": "outage",
+      "reason": ""
+    },
+    {
+      "id": "H7",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "H8",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Message and HTTP status disagree"
+    },
+    {
+      "id": "H9",
+      "expected": "review",
+      "actual": "access",
+      "reason": ""
+    },
+    {
+      "id": "H10",
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple issue types"
+    },
+    {
+      "id": "H11",
+      "expected": "access",
+      "actual": "access",
+      "reason": ""
+    },
+    {
+      "id": "H12",
+      "expected": "review",
+      "actual": "outage",
+      "reason": ""
+    }
+  ],
+  "rules_only": {
+    "scores": {
+      "total": 12,
+      "matched": 7,
+      "wrong_suggestions": 5,
+      "missed_suggestions": 0
+    },
+    "cases": [
+      {
+        "id": "H1",
+        "expected": "access",
+        "actual": "access",
+        "reason": ""
+      },
+      {
+        "id": "H2",
+        "expected": "review",
+        "actual": "access",
+        "reason": ""
+      },
+      {
+        "id": "H3",
+        "expected": "review",
+        "actual": "capacity",
+        "reason": ""
+      },
+      {
+        "id": "H4",
+        "expected": "capacity",
+        "actual": "capacity",
+        "reason": ""
+      },
+      {
+        "id": "H5",
+        "expected": "billing",
+        "actual": "billing",
+        "reason": ""
+      },
+      {
+        "id": "H6",
+        "expected": "outage",
+        "actual": "outage",
+        "reason": ""
+      },
+      {
+        "id": "H7",
+        "expected": "review",
+        "actual": "outage",
+        "reason": ""
+      },
+      {
+        "id": "H8",
+        "expected": "review",
+        "actual": "review",
+        "reason": "Evidence does not support route"
+      },
+      {
+        "id": "H9",
+        "expected": "review",
+        "actual": "access",
+        "reason": ""
+      },
+      {
+        "id": "H10",
+        "expected": "review",
+        "actual": "review",
+        "reason": "Multiple issue types"
+      },
+      {
+        "id": "H11",
+        "expected": "access",
+        "actual": "access",
+        "reason": ""
+      },
+      {
+        "id": "H12",
+        "expected": "review",
+        "actual": "outage",
+        "reason": ""
+      }
+    ]
+  },
+  "predictions": {
+    "H1": {
+      "route": "access"
+    },
+    "H2": {
+      "route": "unknown"
+    },
+    "H3": {
+      "route": "capacity"
+    },
+    "H4": {
+      "route": "capacity"
+    },
+    "H5": {
+      "route": "billing"
+    },
+    "H6": {
+      "route": "outage"
+    },
+    "H7": {
+      "route": "unknown"
+    },
+    "H8": {
+      "route": "access"
+    },
+    "H9": {
+      "route": "access"
+    },
+    "H11": {
+      "route": "access"
+    },
+    "H12": {
+      "route": "outage"
+    }
+  }
+}

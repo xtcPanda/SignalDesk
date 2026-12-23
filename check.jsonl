@@ -1,0 +1,12 @@
+{"id":"H1","message":"Our new token fails authentication.","status":401,"expected":"access"}
+{"id":"H2","message":"Where can I rename a token?","status":401,"expected":"review"}
+{"id":"H3","message":"Can you send the quota documentation?","status":429,"expected":"review"}
+{"id":"H4","message":"The quota is exhausted and calls are failing.","status":429,"expected":"capacity"}
+{"id":"H5","message":"The latest payment failed.","status":402,"expected":"billing"}
+{"id":"H6","message":"The server is unreachable from two regions.","status":503,"expected":"outage"}
+{"id":"H7","message":"How do I change my server region?","status":503,"expected":"review"}
+{"id":"H8","message":"My credentials were rejected.","status":402,"expected":"review"}
+{"id":"H9","message":"The request works again after I changed the key.","status":401,"expected":"review"}
+{"id":"H10","message":"The invoice link is broken and my access token fails.","status":402,"expected":"review"}
+{"id":"H11","message":"API access denied after I rotated the key.","status":401,"expected":"access"}
+{"id":"H12","message":"The server is healthy again.","status":503,"expected":"review"}
